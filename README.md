@@ -1,4 +1,4 @@
-![](https://github.com/johansundell/jsonlint/workflows/build/badge.svg)
+[![build](https://github.com/johansundell/jsonlint/actions/workflows/build.yml/badge.svg)](https://github.com/johansundell/jsonlint/actions/workflows/build.yml)
 # jsonlint
 
 A small command-line tool that checks that its input is valid JSON and prints it back pretty-printed. Invalid JSON exits with an error.
