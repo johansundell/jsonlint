@@ -18,20 +18,21 @@ func main() {
 	flag.BoolVar(&showVersion, "version", false, "Display current version")
 	flag.Parse()
 	if showVersion {
-		fmt.Println("Version: ", Version)
+		fmt.Println("Version:", Version)
+		return
 	}
 	var b []byte
 	var err error
 	if filename != "" {
 		var err error
 		if b, err = ioutil.ReadFile(filename); err != nil {
-			log.Fatal("Could not open file", filename, "error ", err)
+			log.Fatalf("Could not open file %s: %v", filename, err)
 		}
 	} else {
 		info, _ := os.Stdin.Stat()
 		if (info.Mode() & os.ModeCharDevice) == 0 {
 			if b, err = ioutil.ReadAll(os.Stdin); err != nil {
-				log.Fatal("Could not read input", err)
+				log.Fatalf("Could not read input: %v", err)
 			}
 		} else {
 			log.Fatal("No input")
@@ -39,11 +40,11 @@ func main() {
 	}
 	var input interface{}
 	if err := json.Unmarshal(b, &input); err != nil {
-		log.Fatal("Not valid json", err)
+		log.Fatalf("Not valid json: %v", err)
 	}
 	result, err := json.MarshalIndent(input, "", "\t")
 	if err != nil {
-		log.Fatal("Could not export", err)
+		log.Fatalf("Could not export: %v", err)
 	}
 	fmt.Println(string(result))
 }

@@ -1,4 +1,35 @@
 ![](https://github.com/johansundell/jsonlint/workflows/build/badge.svg)
 # jsonlint
 
-test
+A small command-line tool that checks that its input is valid JSON and prints it back pretty-printed. Invalid JSON exits with an error.
+
+## Build
+
+You need [Go](https://go.dev/dl/) installed.
+
+```sh
+git clone https://github.com/johansundell/jsonlint.git
+cd jsonlint
+make build
+```
+
+This builds a `jsonlint` binary in the current folder, with the version from the `Makefile` built in. Without `make`, run `go build .` instead.
+
+To install it into your Go bin folder (`$(go env GOPATH)/bin`), run `make install`, or install it straight from GitHub:
+
+```sh
+go install github.com/johansundell/jsonlint@latest
+```
+
+## Usage
+
+```sh
+jsonlint -file data.json
+cat data.json | jsonlint
+```
+
+`-version` prints the version.
+
+## Release builds
+
+`make dist` cross-compiles release archives for macOS, Linux and Windows into `dist/`, and `make release` publishes them to GitHub. Both need the tools installed by `make deps` first.
