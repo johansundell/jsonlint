@@ -22,8 +22,8 @@ install:
 	go install -ldflags "-X main.Version=$(VERSION)"
 
 deps:
-	go get github.com/c4milo/github-release
-	go get github.com/mitchellh/gox
+	go install github.com/c4milo/github-release@latest
+	go install github.com/mitchellh/gox@latest
 
 dist: compile
 	$(eval FILES := $(shell ls build))
