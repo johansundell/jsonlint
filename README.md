@@ -33,3 +33,5 @@ cat data.json | jsonlint
 ## Release builds
 
 `make dist` cross-compiles release archives for macOS, Linux and Windows into `dist/`, and `make release` publishes them to GitHub. Both need the tools installed by `make deps` first.
+
+`make bump-release` makes a whole release: it bumps `VERSION` in the `Makefile`, runs the tests, pushes the version commit to `master` and runs `make release`. It bumps the patch version unless you pass `BUMP=minor`, `BUMP=major` or `BUMP=v1.2.3`, and `DRY_RUN=1` only checks. It also needs `GITHUB_TOKEN`. In Claude Code, `/bump-release` runs it and checks the result.
